@@ -7,9 +7,7 @@ import "../App.css";
 
 function readData(key, fallback) {
   try {
-    return JSON.parse(
-      localStorage.getItem(key)
-    ) ?? fallback;
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
   } catch {
     return fallback;
   }
@@ -30,9 +28,7 @@ function addDays(date, amount) {
 }
 
 function percentage(value, total) {
-  return total
-    ? Math.round((value / total) * 100)
-    : 0;
+  return total ? Math.round((value / total) * 100) : 0;
 }
 
 function formatMinutes(minutes) {
@@ -53,17 +49,10 @@ function getBestStreak(dates) {
 
   sorted.forEach((day) => {
     const expected = previous
-      ? dateKey(
-          addDays(
-            new Date(`${previous}T12:00:00`),
-            1
-          )
-        )
+      ? dateKey(addDays(new Date(`${previous}T12:00:00`), 1))
       : null;
 
-    current = day === expected
-      ? current + 1
-      : 1;
+    current = day === expected ? current + 1 : 1;
 
     best = Math.max(best, current);
     previous = day;
@@ -93,38 +82,105 @@ function loadStatistics(profileId) {
   );
 
   return {
-    activities: Array.isArray(activities)
-      ? activities
-      : [],
-
-    sessions: Array.isArray(focus?.history)
-      ? focus.history
-      : [],
-
-    habits: Array.isArray(habits)
-      ? habits
-      : [],
-
-    notes: Array.isArray(notes)
-      ? notes
-      : [],
+    activities: Array.isArray(activities) ? activities : [],
+    sessions: Array.isArray(focus?.history) ? focus.history : [],
+    habits: Array.isArray(habits) ? habits : [],
+    notes: Array.isArray(notes) ? notes : [],
   };
 }
 
 // ICONITE
 
 function Icon({ name, size = 24 }) {
-  const paths = {
-    check: "M5 12l4 4L19 6",
-    timer: "M9 2h6M12 2v3M19 5l2 2M21 14a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 9v5l3 2",
-    habits: "M9 6h12M9 12h12M9 18h12M3 5l1 1 2-2M3 11l1 1 2-2M3 17l1 1 2-2",
-    notes: "M4 3h16v12l-6 6H4zM14 21v-6h6M8 8h8M8 12h5",
-    chart: "M4 19V5M4 19h17M9 15v-4M14 15V7M19 15v-6",
-    calendar: "M3 5h18v16H3zM7 3v4M17 3v4M3 10h18",
-    trophy: "M8 3h8v7a4 4 0 0 1-8 0zM8 5H3v3a5 5 0 0 0 5 5M16 5h5v3a5 5 0 0 1-5 5M12 14v6M7 21h10",
-    target: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0",
-    download: "M12 3v12M7 10l5 5 5-5M4 16v5h16v-5",
-    sparkles: "M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z",
+  const icons = {
+    chart: (
+      <>
+        <path d="M3 3v18h18" />
+        <path d="M8 16v-5M13 16V7M18 16V4" />
+      </>
+    ),
+
+    calendar: (
+      <>
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M16 3v4M8 3v4M3 10h18" />
+      </>
+    ),
+
+    check: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </>
+    ),
+
+    clock: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </>
+    ),
+
+    alert: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v6M12 17h.01" />
+      </>
+    ),
+
+    timer: (
+      <>
+        <circle cx="12" cy="14" r="8" />
+        <path d="M12 10v4l3 2M9 2h6M12 2v4" />
+      </>
+    ),
+
+    habits: (
+      <>
+        <rect x="4" y="3" width="16" height="18" rx="2" />
+        <path d="m7 9 2 2 3-3M14 10h3M7 16h10" />
+      </>
+    ),
+
+    notes: (
+      <>
+        <path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9Z" />
+        <path d="M14 3v7h7M7 14h10M7 17h7" />
+      </>
+    ),
+
+    download: (
+      <>
+        <path d="M12 3v12m-5-5 5 5 5-5" />
+        <path d="M4 16v4h16v-4" />
+      </>
+    ),
+
+    trophy: (
+      <>
+        <path d="M8 21h8M12 17v4M7 3h10v8a5 5 0 0 1-10 0Z" />
+        <path d="M7 5H3v3a4 4 0 0 0 4 4M17 5h4v3a4 4 0 0 1-4 4" />
+      </>
+    ),
+
+    target: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="5" />
+        <circle cx="12" cy="12" r="1" />
+      </>
+    ),
+
+    heart: (
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+    ),
+
+    pin: (
+      <>
+        <path d="m16 3 5 5-4 1-4 5-1 4-6-6 4-1 5-4Z" />
+        <path d="m9 15-6 6" />
+      </>
+    ),
   };
 
   return (
@@ -134,92 +190,166 @@ function Icon({ name, size = 24 }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.7"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d={paths[name]} />
+      {icons[name] || icons.chart}
     </svg>
   );
 }
+
+// STILURI REUTILIZABILE
+
+const colors = {
+  green: "#65b49a",
+  blue: "#759bd8",
+  red: "#e07885",
+  yellow: "#d9a34e",
+  gray: "#999eae",
+  purple: "#9475c9",
+};
+
+const responsiveGrid = {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+  gap: "16px",
+};
+
+const sectionStyle = {
+  marginTop: "24px",
+  padding: "28px",
+};
+
+const descriptionStyle = {
+  color: "var(--muted)",
+  marginTop: "10px",
+  lineHeight: "1.6",
+};
 
 // BARA DE PROGRES
 
 function ProgressBar({
   value,
   color = "var(--accent)",
+  height = 10,
 }) {
+  const safeValue = Math.max(0, Math.min(100, value || 0));
+
   return (
     <div
-      role="progressbar"
-      aria-label="Progres"
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={value}
       style={{
-        height: "9px",
+        width: "100%",
+        height: `${height}px`,
+        borderRadius: "999px",
         background: "var(--bg)",
         border: "1px solid var(--line)",
-        borderRadius: "20px",
         overflow: "hidden",
-        marginTop: "12px",
       }}
+      role="progressbar"
+      aria-valuenow={safeValue}
+      aria-valuemin={0}
+      aria-valuemax={100}
     >
       <div
         style={{
-          width: `${Math.min(100, Math.max(0, value))}%`,
+          width: `${safeValue}%`,
           height: "100%",
           background: color,
-          borderRadius: "20px",
-          transition: "width 0.3s",
+          borderRadius: "999px",
+          transition: "width 0.4s ease",
         }}
       />
     </div>
   );
 }
 
-// CARD CU STATISTICI
+// CARD PENTRU INDICATORI
 
 function MetricCard({
-  label,
+  title,
   value,
-  description,
+  subtitle,
   icon,
-  color,
+  color = "var(--accent)",
 }) {
   return (
-    <div className="panel metric">
-
+    <div
+      className="panel"
+      style={{
+        padding: "22px",
+        minWidth: 0,
+      }}
+    >
       <div
         style={{
-          width: "48px",
-          height: "48px",
-          borderRadius: "14px",
-          background: `${color}20`,
-          color,
-          display: "grid",
-          placeItems: "center",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "12px",
         }}
       >
-        <Icon name={icon} size={26} />
-      </div>
+        <small style={{ color: "var(--muted)" }}>
+          {title}
+        </small>
 
-      <p>{label}</p>
+        <span style={{ color }}>
+          <Icon name={icon} size={25} />
+        </span>
+      </div>
 
       <strong
         style={{
+          display: "block",
+          fontSize: "32px",
           color,
-          fontSize: "28px",
-          overflowWrap: "anywhere",
+          marginTop: "16px",
+          marginBottom: "8px",
         }}
       >
         {value}
       </strong>
 
-      <small>{description}</small>
-
+      <small
+        style={{
+          color: "var(--muted)",
+          lineHeight: "1.5",
+        }}
+      >
+        {subtitle}
+      </small>
     </div>
+  );
+}
+
+// TITLU DE SECTIUNE
+
+function SectionTitle({ icon, title, description }) {
+  return (
+    <>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "12px",
+        }}
+      >
+        <span style={{ color: "var(--accent)" }}>
+          <Icon name={icon} size={27} />
+        </span>
+
+        <h2 style={{ margin: 0 }}>
+          {title}
+        </h2>
+      </div>
+
+      {description && (
+        <p style={descriptionStyle}>
+          {description}
+        </p>
+      )}
+    </>
   );
 }
 
@@ -229,6 +359,7 @@ function BarChart({
   data,
   color = "var(--accent)",
   unit = "",
+  compare = false,
 }) {
   const maximum = Math.max(
     1,
@@ -237,17 +368,15 @@ function BarChart({
 
   return (
     <div style={{ overflowX: "auto" }}>
-
       <div
         style={{
           display: "flex",
           alignItems: "stretch",
           gap: "12px",
-          minWidth: `${data.length * 42}px`,
+          minWidth: `${data.length * (compare ? 68 : 42)}px`,
           padding: "24px 5px 5px",
         }}
       >
-
         {data.map((item) => (
           <div
             key={item.date}
@@ -257,49 +386,76 @@ function BarChart({
               textAlign: "center",
             }}
           >
-
             <div
               style={{
                 height: "180px",
                 display: "flex",
-                flexDirection: "column",
-                justifyContent: "flex-end",
-                alignItems: "center",
+                alignItems: "flex-end",
+                justifyContent: "center",
+                gap: "5px",
               }}
             >
+              {(compare
+                ? [
+                    {
+                      value: item.value,
+                      color,
+                      label: "Programate",
+                    },
+                    {
+                      value: item.completed,
+                      color: colors.green,
+                      label: "Finalizate",
+                    },
+                  ]
+                : [
+                    {
+                      value: item.value,
+                      color,
+                      label: "",
+                    },
+                  ]
+              ).map((bar, index) => (
+                <div
+                  key={index}
+                  style={{
+                    flex: 1,
+                    maxWidth: "48px",
+                    display: "grid",
+                    justifyItems: "center",
+                    gap: "8px",
+                  }}
+                >
+                  <strong
+                    style={{
+                      fontSize: "12px",
+                      color: "var(--ink)",
+                    }}
+                  >
+                    {bar.value}
+                  </strong>
 
-              <strong
-                style={{
-                  fontSize: "12px",
-                  marginBottom: "8px",
-                  color: "var(--ink)",
-                }}
-              >
-                {item.value}
-              </strong>
-
-              <div
-                title={`${item.date}: ${item.value}${unit}`}
-                style={{
-                  width: "75%",
-                  maxWidth: "48px",
-                  height: `${
-                    item.value
-                      ? Math.max(
-                          5,
-                          item.value / maximum * 145
-                        )
-                      : 3
-                  }px`,
-                  background:
-                    item.value > 0
-                      ? color
-                      : "var(--line)",
-                  borderRadius: "8px 8px 3px 3px",
-                  transition: "height 0.3s",
-                }}
-              />
-
+                  <div
+                    title={`${item.date} ${bar.label}: ${bar.value}${unit}`}
+                    style={{
+                      width: "85%",
+                      height: `${
+                        bar.value
+                          ? Math.max(
+                              5,
+                              (bar.value / maximum) * 145
+                            )
+                          : 3
+                      }px`,
+                      background: bar.value
+                        ? bar.color
+                        : "var(--line)",
+                      borderRadius: "8px 8px 3px 3px",
+                      transition: "height 0.3s",
+                    }}
+                  />
+                </div>
+              ))}
             </div>
 
             <small
@@ -312,46 +468,44 @@ function BarChart({
             >
               {item.label}
             </small>
-
           </div>
         ))}
-
       </div>
-
     </div>
   );
 }
 
-// GRAFIC LINIAR
+// GRAFIC LINIAR PENTRU FOCUS MODE
 
 function LineChart({ data }) {
-  const width = Math.max(
-    320,
-    data.length * 45
-  );
+  const width = Math.max(650, data.length * 48);
+  const height = 260;
 
-  const height = 220;
-  const padding = 28;
+  const left = 45;
+  const right = 25;
+  const top = 25;
+  const bottom = 40;
 
   const maximum = Math.max(
-    25,
+    5,
     ...data.map((item) => item.value)
   );
+
+  const chartWidth = width - left - right;
+  const chartHeight = height - top - bottom;
 
   const points = data.map((item, index) => ({
     ...item,
 
     x:
-      padding +
-      index *
-        ((width - padding * 2) /
-          Math.max(1, data.length - 1)),
+      left +
+      (index / Math.max(1, data.length - 1)) *
+        chartWidth,
 
     y:
-      height -
-      padding -
-      item.value / maximum *
-        (height - padding * 2),
+      top +
+      chartHeight -
+      (item.value / maximum) * chartHeight,
   }));
 
   const line = points
@@ -359,53 +513,54 @@ function LineChart({ data }) {
     .join(" ");
 
   const area = points.length
-    ? `${points[0].x},${height - padding} ` +
-      line +
-      ` ${points[points.length - 1].x},${height - padding}`
+    ? `${left},${height - bottom} ${line} ${
+        points[points.length - 1].x
+      },${height - bottom}`
     : "";
 
   return (
-    <div
-      style={{
-        overflowX: "auto",
-        marginTop: "20px",
-      }}
-    >
-
+    <div style={{ overflowX: "auto", marginTop: "20px" }}>
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        width="100%"
-        role="img"
-        aria-label="Grafic cu minutele de concentrare"
         style={{
+          width: "100%",
           minWidth: `${width}px`,
           display: "block",
         }}
+        role="img"
+        aria-label="Graficul minutelor de concentrare"
       >
-
         {[0, 1, 2, 3, 4].map((index) => {
-          const y =
-            padding +
-            index *
-              ((height - padding * 2) / 4);
+          const y = top + (index / 4) * chartHeight;
 
           return (
-            <line
-              key={index}
-              x1={padding}
-              x2={width - padding}
-              y1={y}
-              y2={y}
-              stroke="var(--line)"
-              strokeDasharray="4 4"
-            />
+            <g key={index}>
+              <line
+                x1={left}
+                y1={y}
+                x2={width - right}
+                y2={y}
+                stroke="var(--line)"
+                strokeDasharray="4 5"
+              />
+
+              <text
+                x={left - 10}
+                y={y + 4}
+                textAnchor="end"
+                fontSize="11"
+                fill="var(--muted)"
+              >
+                {Math.round(maximum * (1 - index / 4))}
+              </text>
+            </g>
           );
         })}
 
         <polygon
           points={area}
           fill="var(--accent)"
-          opacity="0.10"
+          opacity="0.09"
         />
 
         <polyline
@@ -419,14 +574,13 @@ function LineChart({ data }) {
 
         {points.map((point) => (
           <g key={point.date}>
-
             <circle
               cx={point.x}
               cy={point.y}
               r="4.5"
-              fill="var(--surface)"
-              stroke="var(--accent)"
-              strokeWidth="2.5"
+              fill="var(--accent)"
+              stroke="var(--surface)"
+              strokeWidth="2"
             >
               <title>
                 {point.date}: {point.value} minute
@@ -445,24 +599,75 @@ function LineChart({ data }) {
 
             <text
               x={point.x}
-              y={height - 5}
+              y={height - 12}
               textAnchor="middle"
               fontSize="10"
               fill="var(--muted)"
             >
               {point.label}
             </text>
-
           </g>
         ))}
-
       </svg>
-
     </div>
   );
 }
 
-// COMPONENTA PRINCIPALA
+// DIAGRAMA CIRCULARA
+
+function CircleProgress({
+  value,
+  label,
+  color = "var(--accent)",
+}) {
+  const safeValue = Math.max(0, Math.min(100, value));
+
+  return (
+    <div
+      style={{
+        width: "180px",
+        height: "180px",
+        borderRadius: "50%",
+        background: `conic-gradient(
+          ${color} ${safeValue}%,
+          var(--line) ${safeValue}% 100%
+        )`,
+        display: "grid",
+        placeItems: "center",
+        flexShrink: 0,
+      }}
+    >
+      <div
+        style={{
+          width: "150px",
+          height: "150px",
+          borderRadius: "50%",
+          background: "var(--surface)",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: "6px",
+        }}
+      >
+        <strong
+          style={{
+            fontSize: "36px",
+            color,
+          }}
+        >
+          {safeValue}%
+        </strong>
+
+        <small style={{ color: "var(--muted)" }}>
+          {label}
+        </small>
+      </div>
+    </div>
+  );
+}
+
+// PAGINA STATISTICI
 
 function Statistics() {
   const profile = getActiveProfile();
@@ -533,9 +738,11 @@ function Statistics() {
     );
   }
 
-  const activities = data.activities.filter(
-    (activity) => isInPeriod(activity.date)
-  );
+  // IMPORTANT:
+  // Toate activitatile sunt incluse in statisticile generale,
+  // inclusiv activitatile programate in viitor.
+
+  const activities = data.activities;
 
   const sessions = data.sessions.filter(
     (session) => isInPeriod(session.date)
@@ -576,7 +783,7 @@ function Statistics() {
     total
   );
 
-  const todayActivities = data.activities.filter(
+  const todayActivities = activities.filter(
     (activity) => activity.date === today
   );
 
@@ -607,6 +814,12 @@ function Statistics() {
     0
   );
 
+  const totalFocusMinutes = data.sessions.reduce(
+    (sum, session) =>
+      sum + (Number(session.minutes) || 0),
+    0
+  );
+
   // STATISTICILE OBICEIURILOR
 
   const habitCompletions = habits.reduce(
@@ -623,12 +836,15 @@ function Statistics() {
       habit.completedDates?.includes(today)
   ).length;
 
+  const todayHabitProgress = percentage(
+    todayHabits,
+    habits.length
+  );
+
   const bestStreak = Math.max(
     0,
     ...habits.map((habit) =>
-      getBestStreak(
-        habit.completedDates || []
-      )
+      getBestStreak(habit.completedDates || [])
     )
   );
 
@@ -637,6 +853,8 @@ function Statistics() {
   const pinnedNotes = notes.filter(
     (note) => note.pinned
   ).length;
+
+  const unpinnedNotes = notes.length - pinnedNotes;
 
   const totalCharacters = notes.reduce(
     (sum, note) =>
@@ -650,22 +868,22 @@ function Statistics() {
     {
       name: "Finalizate",
       value: completed,
-      color: "#65b49a",
+      color: colors.green,
     },
     {
       name: "Urmează",
       value: upcoming,
-      color: "#759bd8",
+      color: colors.blue,
     },
     {
       name: "Restante",
       value: overdue,
-      color: "#e07885",
+      color: colors.red,
     },
     {
       name: "Anulate",
       value: canceled,
-      color: "#999eae",
+      color: colors.gray,
     },
   ];
 
@@ -675,27 +893,27 @@ function Statistics() {
     {
       name: "Prioritate scăzută",
       value: activities.filter(
-        (a) => a.priority === "Scăzută"
+        (activity) => activity.priority === "Scăzută"
       ).length,
-      color: "#65b49a",
+      color: colors.green,
     },
     {
       name: "Prioritate medie",
       value: activities.filter(
-        (a) => a.priority === "Medie"
+        (activity) => activity.priority === "Medie"
       ).length,
-      color: "#d9a34e",
+      color: colors.yellow,
     },
     {
       name: "Prioritate ridicată",
       value: activities.filter(
-        (a) => a.priority === "Ridicată"
+        (activity) => activity.priority === "Ridicată"
       ).length,
-      color: "#e07885",
+      color: colors.red,
     },
   ];
 
-  // DIAGRAMA CIRCULARA
+  // CALCULAREA DIAGRAMEI CIRCULARE
 
   let currentAngle = 0;
 
@@ -704,13 +922,9 @@ function Statistics() {
     .map((item) => {
       const start = currentAngle;
 
-      currentAngle +=
-        item.value / total * 360;
+      currentAngle += (item.value / total) * 360;
 
-      return (
-        `${item.color} ` +
-        `${start}deg ${currentAngle}deg`
-      );
+      return `${item.color} ${start}deg ${currentAngle}deg`;
     });
 
   if (currentAngle < 359.999 && total > 0) {
@@ -751,15 +965,25 @@ function Statistics() {
     }
   );
 
+  // EVOLUTIA ACTIVITATILOR
+  // Prima bara reprezinta toate activitatile programate.
+  // A doua bara reprezinta activitatile finalizate.
+
   const activityChart = days.map((day) => ({
     ...day,
 
-    value: data.activities.filter(
+    value: activities.filter(
+      (activity) => activity.date === day.date
+    ).length,
+
+    completed: activities.filter(
       (activity) =>
         activity.date === day.date &&
         activity.status === "Complet"
     ).length,
   }));
+
+  // EVOLUTIA MINUTELOR DE CONCENTRARE
 
   const focusChart = days.map((day) => ({
     ...day,
@@ -774,6 +998,8 @@ function Statistics() {
         0
       ),
   }));
+
+  // EVOLUTIA OBICEIURILOR
 
   const habitChart = days.map((day) => ({
     ...day,
@@ -843,8 +1069,11 @@ function Statistics() {
       ["Daily Planner - Raport de productivitate", ""],
       ["Profil", profile?.name || ""],
       ["Data raportului", today],
-      ["Perioada", periodLabel],
+      ["Perioada de analiză", periodLabel],
+
       ["", ""],
+
+      ["ACTIVITĂȚI - TOATE DATELE", ""],
       ["Indicator", "Valoare"],
       ["Total activități", total],
       ["Activități finalizate", completed],
@@ -852,6 +1081,15 @@ function Statistics() {
       ["Activități restante", overdue],
       ["Activități anulate", canceled],
       ["Rata de finalizare", `${completionRate}%`],
+
+      ...priorities.map((priority) => [
+        priority.name,
+        priority.value,
+      ]),
+
+      ["", ""],
+
+      ["PRODUCTIVITATE - PERIOADA SELECTATĂ", ""],
       ["Sesiuni Pomodoro", sessions.length],
       ["Minute de concentrare", focusMinutes],
       ["Obiceiuri existente", habits.length],
@@ -860,8 +1098,11 @@ function Statistics() {
       ["Notițe create în perioadă", notes.length],
       ["Notițe fixate", pinnedNotes],
       ["Caractere în notițe", totalCharacters],
+
       ["", ""],
+
       ["Obicei", "Progres"],
+
       ...habitPerformance.map((habit) => [
         habit.name,
         `${habit.progress}%`,
@@ -871,21 +1112,23 @@ function Statistics() {
     function escapeCell(value) {
       let text = String(value ?? "");
 
-      if (/^[=+\-@\t\r\n]/.test(text)) {
+      if (/^[=+\-@\t\r]/.test(text)) {
         text = "'" + text;
       }
 
       return `"${text.replace(/"/g, '""')}"`;
     }
 
-    const csv = rows
-      .map((row) =>
-        row.map(escapeCell).join(";")
-      )
-      .join("\r\n");
+    const csvContent =
+      "\uFEFF" +
+      rows
+        .map((row) =>
+          row.map(escapeCell).join(";")
+        )
+        .join("\n");
 
     const blob = new Blob(
-      ["\uFEFF", csv],
+      [csvContent],
       {
         type: "text/csv;charset=utf-8;",
       }
@@ -898,90 +1141,61 @@ function Statistics() {
     link.href = url;
 
     link.download =
-      `daily-planner-raport-${today}.csv`;
+      `daily-planner-statistici-${today}.csv`;
 
     document.body.appendChild(link);
-    link.click();
-    link.remove();
 
-    setTimeout(
-      () => URL.revokeObjectURL(url),
-      1000
-    );
+    link.click();
+
+    document.body.removeChild(link);
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 1000);
   }
 
-  // CARDURILE PRINCIPALE
+  // MESAJE MOTIVATIONALE
 
-  const metrics = [
-    {
-      label: "Total activități",
-      value: total,
-      description: `${completed} finalizate`,
-      icon: "calendar",
-      color: "#527fc5",
-    },
-    {
-      label: "Rata de finalizare",
-      value: `${completionRate}%`,
-      description: `${completed} din ${total} activități`,
-      icon: "check",
-      color: "#438d73",
-    },
-    {
-      label: "Timp de concentrare",
-      value: formatMinutes(focusMinutes),
-      description: `${sessions.length} sesiuni Pomodoro`,
-      icon: "timer",
-      color: "#8055b8",
-    },
-    {
-      label: "Obiceiuri realizate",
-      value: habitCompletions,
-      description: `${habits.length} obiceiuri existente`,
-      icon: "habits",
-      color: "#527fc5",
-    },
-    {
-      label: "Notițe personale",
-      value: notes.length,
-      description: `${pinnedNotes} notițe fixate`,
-      icon: "notes",
-      color: "#c96d94",
-    },
+  const messages = [
+    "Fiecare pas mic contribuie la un progres mare.",
+    "Consecvența este mai importantă decât perfecțiunea.",
+    "Organizarea de astăzi construiește succesul de mâine.",
+    "Nu uita să te bucuri de fiecare obiectiv atins.",
+    "Progresul se construiește prin obiceiuri zilnice.",
+    "Timpul investit în tine este întotdeauna valoros.",
+    "Continuă să lucrezi în ritmul tău.",
   ];
 
-  const responsiveGrid = {
-    display: "grid",
-    gridTemplateColumns:
-      "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
-    gap: "20px",
-  };
+  const motivation = messages[now.getDay()];
 
   return (
-    <div
-      className="statistics-page"
-      style={{
-        display: "grid",
-        gap: "26px",
-      }}
-    >
+    <div>
 
-      {/* TITLUL PAGINII */}
+      {/* ANTETUL PAGINII */}
 
-      <section className="heading">
-
+      <div
+        className="heading"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "20px",
+        }}
+      >
         <div>
-          <span className="eyebrow">
-            ANALIZĂ ȘI PRODUCTIVITATE
-          </span>
+          <div
+            className="eyebrow"
+            style={{ color: "var(--accent)" }}
+          >
+            ANALIZA PRODUCTIVITĂȚII
+          </div>
 
-          <h1 style={{ marginTop: "12px" }}>
-            Statisticile mele
-          </h1>
+          <h1>Statistici</h1>
 
           <p>
-            Descoperă cât de mult ai progresat
-            și urmărește-ți evoluția.
+            Urmărește-ți progresul și descoperă
+            cât de productivă este fiecare zi.
           </p>
         </div>
 
@@ -989,26 +1203,34 @@ function Statistics() {
           type="button"
           className="primary"
           onClick={exportReport}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
+          }}
         >
           <Icon name="download" size={20} />
-          Exportă raportul
+          Export CSV
         </button>
-
-      </section>
+      </div>
 
       {/* SELECTAREA PERIOADEI */}
 
-      <section className="panel">
-
+      <section
+        className="panel"
+        style={{
+          padding: "24px",
+          marginBottom: "24px",
+        }}
+      >
         <h2>Perioada de analiză</h2>
 
-        <p style={{ marginTop: "8px" }}>
-          Alege perioada pentru care dorești
-          să vizualizezi statisticile.
+        <p style={descriptionStyle}>
+          Alege perioada pentru graficele de evoluție,
+          sesiunile de concentrare, obiceiuri și notițe.
         </p>
 
         <div
-          className="theme-options"
           style={{
             display: "flex",
             flexWrap: "wrap",
@@ -1016,211 +1238,335 @@ function Statistics() {
             marginTop: "20px",
           }}
         >
-
           {[
-            { value: "7", label: "Ultimele 7 zile" },
-            { value: "30", label: "Ultimele 30 de zile" },
-            { value: "all", label: "Toate datele" },
+            {
+              value: "7",
+              label: "Ultimele 7 zile",
+            },
+            {
+              value: "30",
+              label: "Ultimele 30 de zile",
+            },
+            {
+              value: "all",
+              label: "Toate datele",
+            },
           ].map((item) => (
             <button
               key={item.value}
               type="button"
-              aria-pressed={period === item.value}
               className={
                 period === item.value
                   ? "primary"
                   : "secondary"
               }
+              aria-pressed={period === item.value}
               onClick={() => setPeriod(item.value)}
             >
               {item.label}
             </button>
           ))}
-
         </div>
-
-        <small
-          style={{
-            display: "block",
-            marginTop: "16px",
-            color: "var(--muted)",
-          }}
-        >
-          {startDate
-            ? `${startDate} — ${today}`
-            : "Toate înregistrările disponibile"}
-        </small>
-
-      </section>
-
-      {/* STATISTICI GENERALE */}
-
-      <section>
-
-        <h2 style={{ marginBottom: "18px" }}>
-          Rezultatele tale
-        </h2>
 
         <div
-          className="metrics"
           style={{
-            gridTemplateColumns:
-              "repeat(auto-fit, minmax(min(100%, 170px), 1fr))",
+            marginTop: "20px",
+            padding: "16px",
+            background: "var(--bg)",
+            border: "1px solid var(--line)",
+            borderRadius: "12px",
+            display: "flex",
+            alignItems: "flex-start",
+            gap: "12px",
           }}
         >
+          <span
+            style={{
+              color: "var(--accent)",
+              flexShrink: 0,
+            }}
+          >
+            <Icon name="alert" size={22} />
+          </span>
 
-          {metrics.map((metric) => (
-            <MetricCard
-              key={metric.label}
-              {...metric}
-            />
-          ))}
+          <div>
+            <strong>
+              Statisticile generale includ toate activitățile.
+            </strong>
 
+            <p
+              style={{
+                color: "var(--muted)",
+                marginTop: "6px",
+                lineHeight: "1.6",
+                fontSize: "14px",
+              }}
+            >
+              Distribuția după status și prioritate
+              include și activitățile programate în viitor.
+              Filtrul de perioadă nu modifică aceste totaluri.
+              Pentru opțiunea Toate datele, graficele
+              temporale afișează ultimele 30 de zile.
+            </p>
+          </div>
         </div>
-
       </section>
+
+      {/* INDICATORI GENERALI */}
+
+      <div style={responsiveGrid}>
+        <MetricCard
+          title="Total activități"
+          value={total}
+          subtitle="Toate activitățile profilului"
+          icon="calendar"
+          color={colors.blue}
+        />
+
+        <MetricCard
+          title="Activități finalizate"
+          value={completed}
+          subtitle="Obiective îndeplinite"
+          icon="check"
+          color={colors.green}
+        />
+
+        <MetricCard
+          title="Activități viitoare sau în așteptare"
+          value={upcoming}
+          subtitle="Activități cu statusul Urmează"
+          icon="clock"
+          color={colors.purple}
+        />
+
+        <MetricCard
+          title="Activități restante"
+          value={overdue}
+          subtitle="Termene depășite"
+          icon="alert"
+          color={colors.red}
+        />
+
+        <MetricCard
+          title="Rata de finalizare"
+          value={`${completionRate}%`}
+          subtitle="Din totalul activităților"
+          icon="target"
+          color="var(--accent)"
+        />
+      </div>
 
       {/* PROGRESUL ZILNIC */}
 
-      <section className="panel">
-
-        <span className="eyebrow">
-          ASTĂZI
-        </span>
-
-        <h2 style={{ margin: "12px 0 22px" }}>
-          Progresul zilei
-        </h2>
-
-        <div style={responsiveGrid}>
-
-          <div>
-            <p>Activități finalizate</p>
-
-            <strong
-              style={{
-                display: "block",
-                fontSize: "30px",
-                margin: "10px 0",
-                color: "var(--accent)",
-              }}
-            >
-              {todayCompleted}/{todayActivities.length}
-            </strong>
-
-            <ProgressBar value={dailyProgress} />
-          </div>
-
-          <div>
-            <p>Obiceiuri realizate</p>
-
-            <strong
-              style={{
-                display: "block",
-                fontSize: "30px",
-                margin: "10px 0",
-                color: "#438d73",
-              }}
-            >
-              {todayHabits}/{habits.length}
-            </strong>
-
-            <ProgressBar
-              value={percentage(
-                todayHabits,
-                habits.length
-              )}
-              color="#438d73"
-            />
-          </div>
-
-          <div>
-            <p>Timp de concentrare</p>
-
-            <strong
-              style={{
-                display: "block",
-                fontSize: "30px",
-                margin: "10px 0",
-                color: "var(--accent)",
-              }}
-            >
-              {formatMinutes(todayFocusMinutes)}
-            </strong>
-
-            <small>
-              {todaySessions.length} sesiuni Pomodoro
-            </small>
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* GRAFICUL ACTIVITATILOR */}
-
-      <section className="panel">
+      <section
+        className="panel"
+        style={sectionStyle}
+      >
+        <SectionTitle
+          icon="target"
+          title="Progresul de astăzi"
+          description="O imagine de ansamblu asupra obiectivelor tale zilnice."
+        />
 
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "12px",
+            flexWrap: "wrap",
+            gap: "35px",
+            marginTop: "30px",
           }}
         >
-          <span style={{ color: "var(--accent)" }}>
-            <Icon name="chart" size={28} />
-          </span>
+          <CircleProgress
+            value={dailyProgress}
+            label="Progres zilnic"
+            color={colors.green}
+          />
 
-          <h2>Evoluția activităților</h2>
+          <div
+            style={{
+              flex: 1,
+              minWidth: "220px",
+            }}
+          >
+            <h3>
+              {todayCompleted} din {todayActivities.length}
+              {" "}activități finalizate
+            </h3>
+
+            <p style={descriptionStyle}>
+              {todayActivities.length === 0
+                ? "Nu ai activități programate pentru astăzi."
+                : dailyProgress === 100
+                  ? "Felicitări! Ai finalizat toate activitățile de astăzi."
+                  : "Continuă să lucrezi pentru a-ți atinge obiectivele."}
+            </p>
+
+            <div style={{ marginTop: "24px" }}>
+              <ProgressBar
+                value={dailyProgress}
+                color={colors.green}
+                height={12}
+              />
+            </div>
+
+            <div
+              style={{
+                ...responsiveGrid,
+                marginTop: "25px",
+              }}
+            >
+              <div>
+                <strong
+                  style={{
+                    fontSize: "24px",
+                    color: "var(--accent)",
+                  }}
+                >
+                  {formatMinutes(todayFocusMinutes)}
+                </strong>
+
+                <small
+                  style={{
+                    display: "block",
+                    color: "var(--muted)",
+                    marginTop: "5px",
+                  }}
+                >
+                  Concentrare astăzi
+                </small>
+              </div>
+
+              <div>
+                <strong
+                  style={{
+                    fontSize: "24px",
+                    color: colors.green,
+                  }}
+                >
+                  {todayHabits}/{habits.length}
+                </strong>
+
+                <small
+                  style={{
+                    display: "block",
+                    color: "var(--muted)",
+                    marginTop: "5px",
+                  }}
+                >
+                  Obiceiuri realizate astăzi
+                </small>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <p style={{ marginTop: "10px" }}>
-          Activități cu statusul Complet,
-          grupate după data programată,
-          în ultimele {chartDays} zile.
-        </p>
-
-        <BarChart
-          data={activityChart}
-          color="var(--accent)"
-        />
-
       </section>
 
-      {/* DISTRIBUTIA ACTIVITATILOR */}
+      {/* EVOLUTIA ACTIVITATILOR */}
 
-      <section className="panel">
-
-        <h2>Distribuția activităților</h2>
-
-        <p style={{ marginTop: "8px" }}>
-          Situația activităților în funcție de status.
-        </p>
+      <section
+        className="panel"
+        style={sectionStyle}
+      >
+        <SectionTitle
+          icon="chart"
+          title="Evoluția activităților"
+          description={`Compară activitățile programate cu cele finalizate, pentru fiecare zi din ultimele ${chartDays} zile.`}
+        />
 
         <div
           style={{
             display: "flex",
             flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "35px",
-            padding: "30px 0 10px",
+            gap: "24px",
+            marginTop: "20px",
           }}
         >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+            }}
+          >
+            <span
+              style={{
+                width: "12px",
+                height: "12px",
+                borderRadius: "50%",
+                background: "var(--accent)",
+              }}
+            />
+
+            <small>Activități programate</small>
+          </div>
 
           <div
-            role="img"
-            aria-label={
-              `${completed} finalizate, ` +
-              `${upcoming} în așteptare, ` +
-              `${overdue} restante, ` +
-              `${canceled} anulate`
-            }
             style={{
-              width: "210px",
-              height: "210px",
-              maxWidth: "100%",
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+            }}
+          >
+            <span
+              style={{
+                width: "12px",
+                height: "12px",
+                borderRadius: "50%",
+                background: colors.green,
+              }}
+            />
+
+            <small>Activități finalizate</small>
+          </div>
+        </div>
+
+        <BarChart
+          data={activityChart}
+          color="var(--accent)"
+          compare
+        />
+
+        <p
+          style={{
+            ...descriptionStyle,
+            fontSize: "13px",
+            marginTop: "20px",
+          }}
+        >
+          Activitățile sunt grupate după data programată.
+          Bara activităților finalizate indică activitățile
+          care au în prezent statusul Complet,
+          nu data exactă la care au fost finalizate.
+        </p>
+      </section>
+
+      {/* DISTRIBUTIA ACTIVITATILOR */}
+
+      <section
+        className="panel"
+        style={sectionStyle}
+      >
+        <h2>Distribuția activităților</h2>
+
+        <p style={descriptionStyle}>
+          Situația tuturor activităților în funcție de status,
+          inclusiv a celor programate în viitor.
+        </p>
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "40px",
+            marginTop: "35px",
+          }}
+        >
+          <div
+            style={{
+              width: "230px",
+              height: "230px",
               borderRadius: "50%",
               background: chartBackground,
               display: "grid",
@@ -1228,11 +1574,10 @@ function Statistics() {
               flexShrink: 0,
             }}
           >
-
             <div
               style={{
-                width: "74%",
-                height: "74%",
+                width: "170px",
+                height: "170px",
                 borderRadius: "50%",
                 background: "var(--surface)",
                 display: "flex",
@@ -1241,559 +1586,689 @@ function Statistics() {
                 alignItems: "center",
               }}
             >
-
-              <strong style={{ fontSize: "42px" }}>
+              <strong
+                style={{
+                  fontSize: "46px",
+                  color: "var(--ink)",
+                }}
+              >
                 {total}
               </strong>
 
-              <small>Total activități</small>
-
+              <small style={{ color: "var(--muted)" }}>
+                Total activități
+              </small>
             </div>
-
           </div>
 
           <div
             style={{
               flex: 1,
-              minWidth: "180px",
+              minWidth: "220px",
               display: "grid",
-              gap: "22px",
+              gap: "24px",
             }}
           >
-
             {statuses.map((item) => (
               <div key={item.name}>
-
                 <div
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: "10px",
+                    justifyContent: "space-between",
+                    gap: "12px",
+                    marginBottom: "12px",
                   }}
                 >
-
-                  <span
+                  <div
                     style={{
-                      width: "12px",
-                      height: "12px",
-                      borderRadius: "50%",
-                      background: item.color,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "10px",
                     }}
-                  />
+                  >
+                    <span
+                      style={{
+                        width: "12px",
+                        height: "12px",
+                        borderRadius: "50%",
+                        background: item.color,
+                        flexShrink: 0,
+                      }}
+                    />
 
-                  <span style={{ flex: 1 }}>
-                    {item.name}
-                  </span>
+                    <span>{item.name}</span>
+                  </div>
 
-                  <strong>
-                    {item.value}
-                  </strong>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "12px",
+                    }}
+                  >
+                    <strong>{item.value}</strong>
 
-                  <small>
-                    {percentage(item.value, total)}%
-                  </small>
-
+                    <small style={{ color: "var(--muted)" }}>
+                      {percentage(item.value, total)}%
+                    </small>
+                  </div>
                 </div>
 
                 <ProgressBar
-                  value={percentage(
-                    item.value,
+                  value={
                     total
-                  )}
+                      ? (item.value / total) * 100
+                      : 0
+                  }
                   color={item.color}
                 />
-
               </div>
             ))}
-
           </div>
-
         </div>
 
+        {total === 0 && (
+          <p style={descriptionStyle}>
+            Adaugă activități pentru a vedea distribuția lor.
+          </p>
+        )}
       </section>
 
-      {/* DISTRIBUTIA DUPA PRIORITATE */}
+      {/* ACTIVITATI DUPA PRIORITATE */}
 
-      <section className="panel">
-
+      <section
+        className="panel"
+        style={sectionStyle}
+      >
         <h2>Activități după prioritate</h2>
 
-        <p style={{ marginTop: "8px" }}>
-          Descoperă cum sunt distribuite
-          responsabilitățile tale.
-        </p>
-
-        {priorities.map((item) => (
-          <div
-            key={item.name}
-            style={{ marginTop: "24px" }}
-          >
-
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                gap: "12px",
-              }}
-            >
-
-              <span>{item.name}</span>
-
-              <strong>
-                {item.value}
-                {" ("}
-                {percentage(item.value, total)}
-                {"%)"}
-              </strong>
-
-            </div>
-
-            <ProgressBar
-              value={percentage(item.value, total)}
-              color={item.color}
-            />
-
-          </div>
-        ))}
-
-      </section>
-
-      {/* ISTORICUL CONCENTRARII */}
-
-      <section className="panel">
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-          }}
-        >
-
-          <span style={{ color: "var(--accent)" }}>
-            <Icon name="timer" size={28} />
-          </span>
-
-          <h2>Istoricul concentrării</h2>
-
-        </div>
-
-        <p style={{ marginTop: "10px" }}>
-          Minute de concentrare în ultimele
-          {" "}{chartDays} zile.
+        <p style={descriptionStyle}>
+          Distribuția tuturor activităților în funcție
+          de nivelul de prioritate, inclusiv cele viitoare.
         </p>
 
         <div
           style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "30px",
-            marginTop: "24px",
+            display: "grid",
+            gap: "28px",
+            marginTop: "30px",
           }}
         >
-
-          <div>
-            <small>Timp total în perioada selectată</small>
-
-            <h2
-              style={{
-                color: "var(--accent)",
-                marginTop: "8px",
-              }}
-            >
-              {formatMinutes(focusMinutes)}
-            </h2>
-          </div>
-
-          <div>
-            <small>Sesiuni finalizate</small>
-
-            <h2
-              style={{
-                color: "var(--accent)",
-                marginTop: "8px",
-              }}
-            >
-              {sessions.length}
-            </h2>
-          </div>
-
-        </div>
-
-        <LineChart data={focusChart} />
-
-      </section>
-
-      {/* EVOLUTIA OBICEIURILOR */}
-
-      <section className="panel">
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-          }}
-        >
-
-          <span style={{ color: "#438d73" }}>
-            <Icon name="habits" size={28} />
-          </span>
-
-          <h2>Evoluția obiceiurilor</h2>
-
-        </div>
-
-        <p style={{ marginTop: "10px" }}>
-          Numărul obiceiurilor bifate în fiecare zi,
-          în ultimele {chartDays} zile.
-        </p>
-
-        <BarChart
-          data={habitChart}
-          color="#65b49a"
-        />
-
-      </section>
-
-      {/* PERFORMANTA OBICEIURILOR */}
-
-      <section className="panel">
-
-        <h2>Performanța obiceiurilor</h2>
-
-        <p style={{ marginTop: "8px" }}>
-          Progresul fiecărui obicei în perioada
-          selectată.
-        </p>
-
-        {habitPerformance.length === 0 ? (
-
-          <div
-            className="empty"
-            style={{ padding: "30px 10px" }}
-          >
-
-            <Icon name="habits" size={42} />
-
-            <h3 style={{ marginTop: "14px" }}>
-              Nu ai obiceiuri înregistrate
-            </h3>
-
-            <p style={{ marginTop: "10px" }}>
-              Adaugă obiceiuri pentru a urmări
-              evoluția acestora.
-            </p>
-
-          </div>
-
-        ) : (
-
-          habitPerformance.map((habit) => (
-            <div
-              key={habit.id}
-              style={{
-                marginTop: "24px",
-                paddingBottom: "20px",
-                borderBottom: "1px solid var(--line)",
-              }}
-            >
-
+          {priorities.map((item) => (
+            <div key={item.name}>
               <div
                 style={{
                   display: "flex",
                   alignItems: "center",
+                  justifyContent: "space-between",
                   gap: "12px",
+                  marginBottom: "12px",
                 }}
               >
+                <span>{item.name}</span>
 
-                <span
-                  style={{
-                    width: "12px",
-                    height: "12px",
-                    borderRadius: "50%",
-                    background:
-                      habit.color || "#65b49a",
-                  }}
-                />
-
-                <div style={{ flex: 1 }}>
-                  <h3>{habit.name}</h3>
-
-                  <small>{habit.category}</small>
-                </div>
-
-                <strong
-                  style={{
-                    color:
-                      habit.color || "#65b49a",
-                  }}
-                >
-                  {habit.progress}%
+                <strong>
+                  {item.value} (
+                  {percentage(item.value, total)}%)
                 </strong>
-
               </div>
 
               <ProgressBar
-                value={habit.progress}
-                color={habit.color || "#65b49a"}
+                value={
+                  total
+                    ? (item.value / total) * 100
+                    : 0
+                }
+                color={item.color}
               />
-
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  justifyContent: "space-between",
-                  gap: "10px",
-                  marginTop: "12px",
-                }}
-              >
-
-                <small>
-                  {habit.completedDays} din{" "}
-                  {habit.availableDays} zile
-                </small>
-
-                <small>
-                  Record total: {habit.bestStreak} zile
-                </small>
-
-              </div>
-
             </div>
-          ))
-
-        )}
-
+          ))}
+        </div>
       </section>
 
-      {/* STATISTICILE NOTITELOR */}
+      {/* STATISTICI FOCUS MODE */}
 
-      <section className="panel">
+      <section
+        className="panel"
+        style={sectionStyle}
+      >
+        <SectionTitle
+          icon="timer"
+          title="Statistici Focus Mode"
+          description="Monitorizează timpul dedicat concentrării și sesiunile Pomodoro finalizate."
+        />
 
         <div
           style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
+            ...responsiveGrid,
+            marginTop: "25px",
           }}
         >
+          <MetricCard
+            title="Sesiuni finalizate"
+            value={sessions.length}
+            subtitle={periodLabel}
+            icon="check"
+            color="var(--accent)"
+          />
 
-          <span style={{ color: "#c96d94" }}>
-            <Icon name="notes" size={28} />
-          </span>
+          <MetricCard
+            title="Timp de concentrare"
+            value={formatMinutes(focusMinutes)}
+            subtitle="Timp total în perioada selectată"
+            icon="clock"
+            color={colors.green}
+          />
 
-          <h2>Spațiul tău creativ</h2>
+          <MetricCard
+            title="Sesiuni astăzi"
+            value={todaySessions.length}
+            subtitle="Sesiuni de concentrare finalizate"
+            icon="timer"
+            color={colors.blue}
+          />
 
+          <MetricCard
+            title="Concentrare astăzi"
+            value={formatMinutes(todayFocusMinutes)}
+            subtitle="Minute de lucru concentrat"
+            icon="target"
+            color={colors.yellow}
+          />
         </div>
 
-        <p style={{ margin: "12px 0 24px" }}>
-          Statistici despre notițele create
-          în perioada selectată.
-        </p>
+        <div style={{ marginTop: "35px" }}>
+          <h3>Evoluția timpului de concentrare</h3>
 
-        <div style={responsiveGrid}>
+          <p style={descriptionStyle}>
+            Numărul minutelor de concentrare înregistrate
+            în fiecare zi.
+          </p>
 
+          <LineChart data={focusChart} />
+        </div>
+
+        {sessions.length === 0 && (
+          <div
+            style={{
+              marginTop: "20px",
+              padding: "18px",
+              background: "var(--bg)",
+              borderRadius: "12px",
+              color: "var(--muted)",
+            }}
+          >
+            Nu ai sesiuni de concentrare finalizate
+            în perioada selectată.
+            Încearcă modul Focus Mode pentru a începe.
+          </div>
+        )}
+      </section>
+
+      {/* STATISTICI HABIT TRACKER */}
+
+      <section
+        className="panel"
+        style={sectionStyle}
+      >
+        <SectionTitle
+          icon="habits"
+          title="Statistici obiceiuri zilnice"
+          description="Descoperă cât de consecventă este rutina ta zilnică."
+        />
+
+        <div
+          style={{
+            ...responsiveGrid,
+            marginTop: "25px",
+          }}
+        >
+          <MetricCard
+            title="Obiceiuri existente"
+            value={habits.length}
+            subtitle="Obiceiuri create în profilul tău"
+            icon="habits"
+            color="var(--accent)"
+          />
+
+          <MetricCard
+            title="Bifări înregistrate"
+            value={habitCompletions}
+            subtitle={periodLabel}
+            icon="check"
+            color={colors.green}
+          />
+
+          <MetricCard
+            title="Obiceiuri astăzi"
+            value={`${todayHabits}/${habits.length}`}
+            subtitle="Obiceiuri realizate astăzi"
+            icon="calendar"
+            color={colors.blue}
+          />
+
+          <MetricCard
+            title="Record personal"
+            value={`${bestStreak} zile`}
+            subtitle="Cel mai bun șir consecutiv, din toate datele"
+            icon="trophy"
+            color={colors.yellow}
+          />
+        </div>
+
+        <div
+          style={{
+            marginTop: "30px",
+            padding: "20px",
+            background: "var(--bg)",
+            borderRadius: "14px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "12px",
+              marginBottom: "15px",
+            }}
+          >
+            <strong>Progresul obiceiurilor de astăzi</strong>
+
+            <strong style={{ color: colors.green }}>
+              {todayHabitProgress}%
+            </strong>
+          </div>
+
+          <ProgressBar
+            value={todayHabitProgress}
+            color={colors.green}
+            height={12}
+          />
+        </div>
+
+        <div style={{ marginTop: "35px" }}>
+          <h3>Evoluția obiceiurilor</h3>
+
+          <p style={descriptionStyle}>
+            Numărul obiceiurilor realizate în fiecare zi.
+          </p>
+
+          <BarChart
+            data={habitChart}
+            color={colors.green}
+          />
+        </div>
+      </section>
+
+      {/* PERFORMANTA FIECARUI OBICEI */}
+
+      <section
+        className="panel"
+        style={sectionStyle}
+      >
+        <SectionTitle
+          icon="target"
+          title="Performanța fiecărui obicei"
+          description="Progresul fiecărui obicei în perioada selectată, calculat începând cu data creării acestuia."
+        />
+
+        {habitPerformance.length === 0 ? (
+          <div
+            className="empty"
+            style={{
+              textAlign: "center",
+              padding: "40px 15px",
+            }}
+          >
+            <span style={{ color: "var(--accent)" }}>
+              <Icon name="habits" size={40} />
+            </span>
+
+            <h3 style={{ marginTop: "15px" }}>
+              Nu ai obiceiuri create
+            </h3>
+
+            <p style={descriptionStyle}>
+              Creează un obicei în Habit Tracker
+              pentru a-i urmări progresul.
+            </p>
+          </div>
+        ) : (
+          <div
+            style={{
+              display: "grid",
+              gap: "18px",
+              marginTop: "25px",
+            }}
+          >
+            {habitPerformance.map((habit) => (
+              <div
+                key={habit.id}
+                style={{
+                  padding: "20px",
+                  background: "var(--bg)",
+                  border: "1px solid var(--line)",
+                  borderRadius: "14px",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: "15px",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "12px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: "12px",
+                        height: "12px",
+                        borderRadius: "50%",
+                        background:
+                          habit.color || "var(--accent)",
+                      }}
+                    />
+
+                    <div>
+                      <strong>{habit.name}</strong>
+
+                      <small
+                        style={{
+                          display: "block",
+                          color: "var(--muted)",
+                          marginTop: "5px",
+                        }}
+                      >
+                        {habit.category}
+                      </small>
+                    </div>
+                  </div>
+
+                  <strong
+                    style={{
+                      fontSize: "22px",
+                      color:
+                        habit.color || "var(--accent)",
+                    }}
+                  >
+                    {habit.progress}%
+                  </strong>
+                </div>
+
+                <div style={{ marginTop: "20px" }}>
+                  <ProgressBar
+                    value={habit.progress}
+                    color={
+                      habit.color || "var(--accent)"
+                    }
+                  />
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    flexWrap: "wrap",
+                    gap: "12px",
+                    marginTop: "15px",
+                    color: "var(--muted)",
+                    fontSize: "13px",
+                  }}
+                >
+                  <span>
+                    {habit.completedDays} din{" "}
+                    {habit.availableDays} zile realizate
+                  </span>
+
+                  <span>
+                    Record: {habit.bestStreak} zile consecutive
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* STATISTICI NOTITE */}
+
+      <section
+        className="panel"
+        style={sectionStyle}
+      >
+        <SectionTitle
+          icon="notes"
+          title="Statistici notițe personale"
+          description="Informații despre notițele create în perioada selectată."
+        />
+
+        <div
+          style={{
+            ...responsiveGrid,
+            marginTop: "25px",
+          }}
+        >
+          <MetricCard
+            title="Notițe create"
+            value={notes.length}
+            subtitle={periodLabel}
+            icon="notes"
+            color="var(--accent)"
+          />
+
+          <MetricCard
+            title="Notițe fixate"
+            value={pinnedNotes}
+            subtitle="Informații importante"
+            icon="pin"
+            color={colors.yellow}
+          />
+
+          <MetricCard
+            title="Notițe obișnuite"
+            value={unpinnedNotes}
+            subtitle="Notițe care nu sunt fixate"
+            icon="notes"
+            color={colors.blue}
+          />
+
+          <MetricCard
+            title="Caractere scrise"
+            value={totalCharacters.toLocaleString("ro-RO")}
+            subtitle="Totalul caracterelor din conținut"
+            icon="chart"
+            color={colors.green}
+          />
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gap: "24px",
+            marginTop: "30px",
+          }}
+        >
+          <div>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                marginBottom: "12px",
+              }}
+            >
+              <span>Notițe fixate</span>
+
+              <strong>
+                {percentage(pinnedNotes, notes.length)}%
+              </strong>
+            </div>
+
+            <ProgressBar
+              value={percentage(pinnedNotes, notes.length)}
+              color={colors.yellow}
+            />
+          </div>
+
+          <div>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                marginBottom: "12px",
+              }}
+            >
+              <span>Notițe obișnuite</span>
+
+              <strong>
+                {percentage(unpinnedNotes, notes.length)}%
+              </strong>
+            </div>
+
+            <ProgressBar
+              value={percentage(unpinnedNotes, notes.length)}
+              color={colors.blue}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* REALIZARI SI RECORDURI */}
+
+      <section
+        className="panel"
+        style={sectionStyle}
+      >
+        <SectionTitle
+          icon="trophy"
+          title="Realizările tale"
+          description="Rezultatele acumulate de-a lungul timpului."
+        />
+
+        <div
+          style={{
+            ...responsiveGrid,
+            marginTop: "25px",
+          }}
+        >
           {[
             {
-              label: "Notițe create",
-              value: notes.length,
+              icon: "check",
+              value: completed,
+              title: "Activități finalizate",
+              color: colors.green,
             },
             {
-              label: "Notițe importante",
-              value: pinnedNotes,
+              icon: "timer",
+              value: formatMinutes(totalFocusMinutes),
+              title: "Timp total de concentrare",
+              color: "var(--accent)",
             },
             {
-              label: "Caractere scrise",
-              value: totalCharacters,
+              icon: "trophy",
+              value: `${bestStreak} zile`,
+              title: "Record de consecvență",
+              color: colors.yellow,
+            },
+            {
+              icon: "notes",
+              value: data.notes.length,
+              title: "Notițe personale existente",
+              color: colors.blue,
             },
           ].map((item) => (
             <div
-              key={item.label}
+              key={item.title}
               style={{
                 background: "var(--bg)",
-                borderRadius: "16px",
-                padding: "22px",
                 border: "1px solid var(--line)",
+                borderRadius: "16px",
+                padding: "24px",
+                textAlign: "center",
               }}
             >
-
-              <p>{item.label}</p>
+              <div
+                style={{
+                  width: "60px",
+                  height: "60px",
+                  borderRadius: "50%",
+                  display: "grid",
+                  placeItems: "center",
+                  margin: "0 auto 15px",
+                  color: item.color,
+                  background: "var(--surface)",
+                }}
+              >
+                <Icon name={item.icon} size={30} />
+              </div>
 
               <strong
                 style={{
                   display: "block",
-                  marginTop: "12px",
-                  fontSize: "30px",
-                  color: "#c96d94",
+                  fontSize: "27px",
+                  color: item.color,
                 }}
               >
                 {item.value}
               </strong>
 
+              <p
+                style={{
+                  color: "var(--muted)",
+                  marginTop: "10px",
+                }}
+              >
+                {item.title}
+              </p>
             </div>
           ))}
-
         </div>
-
       </section>
 
-      {/* RECORDURI PERSONALE */}
-
-      <section>
-
-        <h2 style={{ marginBottom: "18px" }}>
-          Rezultate și recorduri
-        </h2>
-
-        <div style={responsiveGrid}>
-
-          <div
-            className="panel"
-            style={{
-              borderTop: "4px solid #d9a34e",
-            }}
-          >
-
-            <span style={{ color: "#d9a34e" }}>
-              <Icon name="trophy" size={38} />
-            </span>
-
-            <h3 style={{ marginTop: "16px" }}>
-              Record personal
-            </h3>
-
-            <strong
-              style={{
-                display: "block",
-                fontSize: "36px",
-                color: "#d9a34e",
-                margin: "12px 0",
-              }}
-            >
-              {bestStreak} zile
-            </strong>
-
-            <p>
-              Cel mai lung șir de zile consecutive
-              pentru un obicei, din toate datele.
-            </p>
-
-          </div>
-
-          <div
-            className="panel"
-            style={{
-              borderTop: "4px solid var(--accent)",
-            }}
-          >
-
-            <span style={{ color: "var(--accent)" }}>
-              <Icon name="target" size={38} />
-            </span>
-
-            <h3 style={{ marginTop: "16px" }}>
-              Rată de finalizare
-            </h3>
-
-            <strong
-              style={{
-                display: "block",
-                fontSize: "36px",
-                color: "var(--accent)",
-                margin: "12px 0",
-              }}
-            >
-              {completionRate}%
-            </strong>
-
-            <p>
-              Procentul activităților finalizate
-              în perioada selectată.
-            </p>
-
-            <ProgressBar value={completionRate} />
-
-          </div>
-
-          <div
-            className="panel"
-            style={{
-              borderTop: "4px solid #438d73",
-            }}
-          >
-
-            <span style={{ color: "#438d73" }}>
-              <Icon name="timer" size={38} />
-            </span>
-
-            <h3 style={{ marginTop: "16px" }}>
-              Concentrare medie
-            </h3>
-
-            <strong
-              style={{
-                display: "block",
-                fontSize: "36px",
-                color: "#438d73",
-                margin: "12px 0",
-              }}
-            >
-              {sessions.length
-                ? Math.round(
-                    focusMinutes / sessions.length
-                  )
-                : 0}
-              {" min"}
-            </strong>
-
-            <p>
-              Durata medie a unei sesiuni
-              de concentrare finalizate.
-            </p>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* MESAJ FINAL */}
+      {/* MESAJ MOTIVATIONAL */}
 
       <section
         className="panel"
         style={{
-          borderLeft: "4px solid var(--accent)",
-          background:
-            "linear-gradient(120deg, var(--surface), var(--bg))",
-          padding: "28px",
+          ...sectionStyle,
+          marginBottom: "25px",
+          display: "flex",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "20px",
         }}
       >
-
-        <span style={{ color: "var(--accent)" }}>
-          <Icon name="sparkles" size={32} />
-        </span>
-
-        <h2 style={{ marginTop: "14px" }}>
-          Fiecare progres contează!
-        </h2>
-
-        <p
+        <div
           style={{
-            marginTop: "12px",
-            lineHeight: "1.8",
-            fontStyle: "italic",
+            width: "65px",
+            height: "65px",
+            borderRadius: "18px",
+            background: "var(--bg)",
+            color: "var(--accent)",
+            display: "grid",
+            placeItems: "center",
           }}
         >
-          Progresul nu înseamnă perfecțiune,
-          ci consecvență. Fiecare activitate
-          finalizată, fiecare obicei realizat
-          și fiecare minut de concentrare
-          reprezintă un pas înainte.
-        </p>
+          <Icon name="heart" size={30} />
+        </div>
 
+        <div style={{ flex: 1, minWidth: "180px" }}>
+          <h3>Continuă să progresezi!</h3>
+
+          <p style={descriptionStyle}>
+            {motivation}
+          </p>
+        </div>
       </section>
-
     </div>
   );
 }
