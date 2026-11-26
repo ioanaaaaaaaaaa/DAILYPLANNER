@@ -1,253 +1,413 @@
-
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { getActivities } from "../utils/storage";
 import "../App.css";
 
+function Icon({ name, size = 20 }) {
+  const paths = {
+    search: "M21 21l-6-6M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0",
+    reset: "M3 12a9 9 0 1 1 9 9M3 12V4M3 12h8",
+    edit: "M12 20h9M16 4l4 4L9 19l-5 1 1-5z",
+  };
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={paths[name]} />
+    </svg>
+  );
+}
+
 function SearchFilter() {
   const navigate = useNavigate();
+
   const [activities] = useState(getActivities);
   const [searchTerm, setSearchTerm] = useState("");
   const [status, setStatus] = useState("Toate");
   const [priority, setPriority] = useState("Toate");
   const [date, setDate] = useState("");
   const [startTime, setStartTime] = useState("");
-const [endTime, setEndTime] = useState("");
+  const [endTime, setEndTime] = useState("");
 
-  const filteredActivities = activities.filter((activity) => {
-    const matchesName = activity.title
+  const statusColors = {
+    "Urmează": "#527fc5",
+    "Restant": "#d97757",
+    "Complet": "#438d73",
+    "Anulat": "#9292a5",
+  };
+
+  function normalizeText(text) {
+    return String(text || "")
       .toLowerCase()
-      .includes(searchTerm.toLowerCase());
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
 
-    const matchesStatus =
-      status === "Toate" || activity.status === status;
+  const invalidTimeRange =
+    startTime && endTime && startTime > endTime;
 
-    const matchesPriority =
-      priority === "Toate" || activity.priority === priority;
+  const filteredActivities = activities
+    .filter((activity) => {
+      const query = normalizeText(searchTerm.trim());
 
-    const matchesDate =
-      date === "" || activity.date === date;
+      const matchesSearch =
+        normalizeText(activity.title).includes(query) ||
+        normalizeText(activity.description).includes(query);
+
+      const matchesStatus =
+        status === "Toate" ||
+        activity.status === status;
+
+      const matchesPriority =
+        priority === "Toate" ||
+        activity.priority === priority;
+
+      const matchesDate =
+        date === "" || activity.date === date;
 
       const matchesStartTime =
-  startTime === "" || activity.time >= startTime;
+        startTime === "" ||
+        activity.time >= startTime;
 
-const matchesEndTime =
-  endTime === "" || activity.time <= endTime;
+      const matchesEndTime =
+        endTime === "" ||
+        activity.time <= endTime;
 
-    return (
-      matchesName &&
-      matchesStatus &&
-      matchesPriority &&
-    matchesDate &&
-matchesStartTime &&
-matchesEndTime
+      return (
+        !invalidTimeRange &&
+        matchesSearch &&
+        matchesStatus &&
+        matchesPriority &&
+        matchesDate &&
+        matchesStartTime &&
+        matchesEndTime
+      );
+    })
+    .sort((a, b) =>
+      `${a.date} ${a.time}`.localeCompare(
+        `${b.date} ${b.time}`
+      )
     );
-  });
+
+  function resetFilters() {
+    setSearchTerm("");
+    setStatus("Toate");
+    setPriority("Toate");
+    setDate("");
+    setStartTime("");
+    setEndTime("");
+  }
 
   return (
-    <div className="app-layout">
-      <aside className="sidebar">
-        <h2 className="logo">☁ Daily Planner</h2>
-        <p className="menu-label">MENIU</p>
+    <div className="search-page">
 
-        <nav>
-          <Link className="nav-link" to="/">
-            🏠 Dashboard
-          </Link>
+      {/* TITLUL PAGINII */}
 
-          <Link className="nav-link" to="/add-activity">
-            ➕ Activitate nouă
-          </Link>
+      <section className="heading">
+        <div>
+          <span className="eyebrow">
+            TOTUL LA ÎNDEMÂNĂ
+          </span>
 
-          <Link className="nav-link active" to="/search">
-            🔎 Căutare și filtrare
-          </Link>
+          <h1 style={{ marginTop: "12px" }}>
+            Căutare și filtrare
+          </h1>
 
-          <a className="nav-link" href="/#statistics">
-            📊 Statistici
-          </a>
-        </nav>
-
-        <div className="sidebar-bottom">
-          Organizează-ți ziua, pas cu pas.
+          <p>
+            Găsește rapid activitățile de care ai nevoie.
+          </p>
         </div>
-      </aside>
+      </section>
 
-      <main className="main-content">
-        <header className="topbar">
-          <span>Căutare și filtrare</span>
-          <span className="profile">👤</span>
-        </header>
+      {/* FILTRE */}
 
-        <section className="welcome-section">
+      <section className="panel">
+
+        <div className="heading">
           <div>
-            <h1>Găsește activitățile 🔎</h1>
-            <p className="subtitle">
-              Caută și organizează-ți activitățile.
+            <h2>Filtrează activitățile</h2>
+
+            <p>
+              Alege criteriile potrivite pentru tine.
             </p>
           </div>
-        </section>
 
-        <section className="activity-form">
-          <h2>Filtrează activitățile</h2>
+          <button
+            type="button"
+            className="secondary"
+            onClick={resetFilters}
+          >
+            <Icon name="reset" size={18} />
+            Resetează filtrele
+          </button>
+        </div>
 
-          <label htmlFor="search-name">Caută după denumire</label>
-          <input
-            id="search-name"
-            type="text"
-            placeholder="Scrie numele activității..."
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
-          />
+        <div
+          style={{
+            display: "grid",
+            gap: "20px",
+          }}
+        >
 
-          <div className="form-row">
-            <div>
-              <label htmlFor="search-status">Status</label>
+          <label htmlFor="search-name">
+            Caută o activitate
+
+            <div
+              style={{
+                position: "relative",
+                marginTop: "8px",
+              }}
+            >
+              <span
+                style={{
+                  position: "absolute",
+                  left: "14px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  color: "var(--muted)",
+                  display: "flex",
+                  pointerEvents: "none",
+                }}
+              >
+                <Icon name="search" />
+              </span>
+
+              <input
+                id="search-name"
+                type="text"
+                placeholder="Caută după denumire sau descriere..."
+                value={searchTerm}
+                onChange={(event) =>
+                  setSearchTerm(event.target.value)
+                }
+                style={{
+                  paddingLeft: "44px",
+                  width: "100%",
+                }}
+              />
+            </div>
+          </label>
+
+          <div className="fields">
+
+            <label htmlFor="search-status">
+              Status
+
               <select
                 id="search-status"
                 value={status}
-                onChange={(event) => setStatus(event.target.value)}
+                onChange={(event) =>
+                  setStatus(event.target.value)
+                }
               >
-                <option value="Toate">Toate statusurile</option>
+                <option value="Toate">
+                  Toate statusurile
+                </option>
                 <option>Urmează</option>
                 <option>Restant</option>
                 <option>Complet</option>
                 <option>Anulat</option>
               </select>
-            </div>
+            </label>
 
-            <div>
-              <label htmlFor="search-priority">Prioritate</label>
+            <label htmlFor="search-priority">
+              Prioritate
+
               <select
                 id="search-priority"
                 value={priority}
-                onChange={(event) => setPriority(event.target.value)}
+                onChange={(event) =>
+                  setPriority(event.target.value)
+                }
               >
-                <option value="Toate">Toate prioritățile</option>
+                <option value="Toate">
+                  Toate prioritățile
+                </option>
                 <option>Scăzută</option>
                 <option>Medie</option>
                 <option>Ridicată</option>
               </select>
-            </div>
+            </label>
 
-            <div>
-              <label htmlFor="search-date">Data</label>
+          </div>
+
+          <div className="fields">
+
+            <label htmlFor="search-date">
+              Data
+
               <input
                 id="search-date"
                 type="date"
                 value={date}
-                onChange={(event) => setDate(event.target.value)}
+                onChange={(event) =>
+                  setDate(event.target.value)
+                }
               />
-            </div>
+            </label>
 
-            <div>
-  <label htmlFor="start-time">De la ora</label>
-  <input
-    id="start-time"
-    type="time"
-    value={startTime}
-    onChange={(event) => setStartTime(event.target.value)}
-  />
-</div>
+            <label htmlFor="start-time">
+              De la ora
 
-<div>
-  <label htmlFor="end-time">Până la ora</label>
-  <input
-    id="end-time"
-    type="time"
-    value={endTime}
-    onChange={(event) => setEndTime(event.target.value)}
-  />
-</div>
+              <input
+                id="start-time"
+                type="time"
+                value={startTime}
+                onChange={(event) =>
+                  setStartTime(event.target.value)
+                }
+              />
+            </label>
+
+            <label htmlFor="end-time">
+              Până la ora
+
+              <input
+                id="end-time"
+                type="time"
+                value={endTime}
+                onChange={(event) =>
+                  setEndTime(event.target.value)
+                }
+              />
+            </label>
+
           </div>
 
-          <div className="form-actions">
-            <button
-              className="secondary-button"
-              onClick={() => {
-                setSearchTerm("");
-                setStatus("Toate");
-                setPriority("Toate");
-                setDate("");
-                setStartTime("");
-setEndTime("");
-              }}
-            >
-              Resetează filtrele
-            </button>
-          </div>
-        </section>
+          {invalidTimeRange && (
+            <p style={{ color: "#d97757" }}>
+              Ora de început trebuie să fie înaintea
+              sau egală cu ora de sfârșit.
+            </p>
+          )}
 
-        <section className="activities-section">
-          <div className="section-heading">
-            <div>
-              <h2>Rezultatele căutării</h2>
-              <p>
-                {filteredActivities.length} activități găsite
-              </p>
-            </div>
+        </div>
+
+      </section>
+
+      {/* REZULTATE */}
+
+      <section style={{ marginTop: "28px" }}>
+
+        <div className="heading">
+          <div>
+            <h2>Rezultatele căutării</h2>
+
+            <p>
+              Activitățile care corespund criteriilor tale.
+            </p>
           </div>
+
+          <span
+            style={{
+              padding: "8px 14px",
+              borderRadius: "20px",
+              background: "var(--surface)",
+              border: "1px solid var(--line)",
+              color: "var(--accent)",
+              fontSize: "13px",
+              fontWeight: "600",
+            }}
+          >
+            {filteredActivities.length} din{" "}
+            {activities.length} activități
+          </span>
+        </div>
+
+        <div className="panel list">
 
           {filteredActivities.length === 0 ? (
-            <div className="empty-state">
-              <span>🔎</span>
+            <div className="empty">
+
+              <Icon name="search" size={38} />
+
               <h3>Nu am găsit activități</h3>
-              <p>Încearcă alte criterii de căutare.</p>
+
+              <p style={{ margin: "12px 0 20px" }}>
+                Încearcă alte criterii sau resetează
+                filtrele de căutare.
+              </p>
+
+              <button
+                type="button"
+                className="secondary"
+                onClick={resetFilters}
+              >
+                <Icon name="reset" size={18} />
+                Resetează filtrele
+              </button>
+
             </div>
           ) : (
-            <div className="activity-list">
-              {filteredActivities
-                .slice()
-                .sort((a, b) =>
-                  `${a.date} ${a.time}`.localeCompare(
-                    `${b.date} ${b.time}`
-                  )
-                )
-                .map((activity) => (
-                  <article
-                    className="activity-item"
-                    key={activity.id}
-                  >
-                    <div className="activity-info">
-                      <h3>{activity.title}</h3>
-                      <p>
-                        📅 {activity.date} · 🕒 {activity.time}
-                      </p>
-                      <span className="priority-label">
-                        Prioritate: {activity.priority}
-                      </span>
-                    </div>
+            filteredActivities.map((activity) => (
+              <article key={activity.id}>
 
-                    <div className="activity-actions">
-                      <span
-                        className={`status ${
-                          activity.status === "Urmează"
-                            ? "status-upcoming"
-                            : activity.status === "Restant"
-                            ? "status-overdue"
-                            : activity.status === "Complet"
-                            ? "status-completed"
-                            : "status-canceled"
-                        }`}
-                      >
-                        {activity.status}
-                      </span>
+                <div className="activity-text">
 
-                      <button
-                        className="edit-button"
-                        onClick={() =>
-                          navigate(`/edit-activity/${activity.id}`)
-                        }
-                      >
-                        ✏️
-                      </button>
-                    </div>
-                  </article>
-                ))}
-            </div>
+                  <h3>{activity.title}</h3>
+
+                  {activity.description && (
+                    <p style={{ marginTop: "6px" }}>
+                      {activity.description}
+                    </p>
+                  )}
+
+                  <small>
+                    {activity.date} · {activity.time}
+                  </small>
+
+                  <small>
+                    Prioritate: {activity.priority}
+                  </small>
+
+                </div>
+
+                <span
+                  style={{
+                    color: statusColors[activity.status],
+                    background:
+                      `${statusColors[activity.status] || "#9292a5"}18`,
+                    padding: "7px 12px",
+                    borderRadius: "20px",
+                    fontSize: "12px",
+                    fontWeight: "600",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {activity.status}
+                </span>
+
+                <button
+                  type="button"
+                  className="icon-button"
+                  title="Editează activitatea"
+                  aria-label={`Editează ${activity.title}`}
+                  onClick={() =>
+                    navigate(
+                      `/edit-activity/${activity.id}`
+                    )
+                  }
+                >
+                  <Icon name="edit" size={18} />
+                </button>
+
+              </article>
+            ))
           )}
-        </section>
-      </main>
+
+        </div>
+
+      </section>
+
     </div>
   );
 }

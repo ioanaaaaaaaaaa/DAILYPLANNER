@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getActivities, saveActivities } from "../utils/storage";
@@ -16,12 +15,14 @@ function AddActivity() {
   function handleSubmit(event) {
     event.preventDefault();
 
+    if (!title.trim()) return;
+
     const activities = getActivities();
 
     const newActivity = {
       id: Date.now(),
-      title,
-      description,
+      title: title.trim(),
+      description: description.trim(),
       date,
       time,
       priority,
@@ -30,113 +31,198 @@ function AddActivity() {
 
     saveActivities([...activities, newActivity]);
 
-    navigate("/");
+    navigate("/dashboard");
   }
 
+  const priorities = [
+    {
+      name: "Scăzută",
+      color: "#438d73",
+    },
+    {
+      name: "Medie",
+      color: "#b68b43",
+    },
+    {
+      name: "Ridicată",
+      color: "#c96d79",
+    },
+  ];
+
   return (
-    <div className="app-layout">
-      <aside className="sidebar">
-        <h2 className="logo">☁ Daily Planner</h2>
-        <p className="menu-label">MENIU</p>
+    <div className="editor">
 
-        <nav>
-          <Link className="nav-link" to="/">🏠 Dashboard</Link>
-          <Link className="nav-link active" to="/add-activity">
-            ➕ Activitate nouă
-          </Link>
-        </nav>
+      <section className="heading">
+        <div>
+          <span className="eyebrow">
+            ORGANIZEAZĂ-ȚI TIMPUL
+          </span>
 
-        <div className="sidebar-bottom">
-          Organizează-ți ziua, pas cu pas.
+          <h1 style={{ marginTop: "12px" }}>
+            Activitate nouă
+          </h1>
+
+          <p>
+            Planifică următorul tău obiectiv și
+            adaugă detaliile importante.
+          </p>
         </div>
-      </aside>
+      </section>
 
-      <main className="main-content">
-        <header className="topbar">
-          <span>Planificatorul meu</span>
-          <span className="profile">👤</span>
-        </header>
+      <section className="panel">
 
-        <section className="welcome-section">
-          <div>
-            <p className="date-label">Organizează-ți timpul</p>
-            <h1>Adaugă o activitate ✨</h1>
-            <p className="subtitle">
-              Completează detaliile activității tale.
-            </p>
-          </div>
-        </section>
+        <form onSubmit={handleSubmit}>
 
-        <form className="activity-form" onSubmit={handleSubmit}>
           <h2>Detaliile activității</h2>
 
-          <label htmlFor="title">Denumirea activității</label>
-          <input
-            id="title"
-            type="text"
-            placeholder="Ex: Învățat pentru facultate"
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            required
-          />
+          <p>
+            Completează informațiile de mai jos.
+            Câmpurile marcate cu * sunt obligatorii.
+          </p>
 
-          <label htmlFor="description">Descriere</label>
-          <textarea
-            id="description"
-            rows="4"
-            placeholder="Adaugă câteva detalii..."
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-          />
+          <label htmlFor="title">
+            Denumirea activității *
 
-          <div className="form-row">
-            <div>
-              <label htmlFor="date">Data</label>
+            <input
+              id="title"
+              type="text"
+              placeholder="Ex: Învățat pentru facultate"
+              value={title}
+              onChange={(event) =>
+                setTitle(event.target.value)
+              }
+              required
+            />
+          </label>
+
+          <label htmlFor="description">
+            Descriere
+
+            <textarea
+              id="description"
+              rows="5"
+              placeholder="Adaugă detalii, idei sau lucruri pe care vrei să le reții..."
+              value={description}
+              onChange={(event) =>
+                setDescription(event.target.value)
+              }
+            />
+          </label>
+
+          <div className="fields">
+
+            <label htmlFor="date">
+              Data *
+
               <input
                 id="date"
                 type="date"
                 value={date}
-                onChange={(event) => setDate(event.target.value)}
+                onChange={(event) =>
+                  setDate(event.target.value)
+                }
                 required
               />
-            </div>
+            </label>
 
-            <div>
-              <label htmlFor="time">Ora</label>
+            <label htmlFor="time">
+              Ora *
+
               <input
                 id="time"
                 type="time"
                 value={time}
-                onChange={(event) => setTime(event.target.value)}
+                onChange={(event) =>
+                  setTime(event.target.value)
+                }
                 required
               />
-            </div>
+            </label>
 
-            <div>
-              <label htmlFor="priority">Prioritate</label>
-              <select
-                id="priority"
-                value={priority}
-                onChange={(event) => setPriority(event.target.value)}
-              >
-                <option>Scăzută</option>
-                <option>Medie</option>
-                <option>Ridicată</option>
-              </select>
+          </div>
+
+          <div>
+            <label>Prioritate</label>
+
+            <div
+              className="theme-options"
+              style={{ marginTop: "12px" }}
+            >
+              {priorities.map((item) => (
+                <button
+                  key={item.name}
+                  type="button"
+                  className="secondary"
+                  aria-pressed={priority === item.name}
+                  onClick={() => setPriority(item.name)}
+                  style={{
+                    color: item.color,
+                    background: `${item.color}15`,
+                    flex: 1,
+                  }}
+                >
+                  <span
+                    style={{
+                      width: "9px",
+                      height: "9px",
+                      borderRadius: "50%",
+                      background: item.color,
+                    }}
+                  />
+
+                  {item.name}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="form-actions">
-            <Link to="/" className="secondary-button">
-              Înapoi
+          <div
+            style={{
+              borderTop: "1px solid var(--line)",
+              marginTop: "10px",
+              paddingTop: "20px",
+            }}
+            className="actions"
+          >
+
+            <Link
+              to="/dashboard"
+              className="secondary"
+            >
+              Anulează
             </Link>
 
-            <button type="submit" className="primary-button">
+            <button
+              type="submit"
+              className="primary"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12l4 4L19 6" />
+              </svg>
+
               Salvează activitatea
             </button>
+
           </div>
+
         </form>
-      </main>
+
+      </section>
+
+      <p style={{ fontSize: "13px" }}>
+        Activitatea va fi salvată în profilul tău personal.
+      </p>
+
     </div>
   );
 }
